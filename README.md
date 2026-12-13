@@ -1,11 +1,12 @@
-# Sree Lasya Muvva: UX and Product Design Portfolio
+# Sree Lasya Muvva: Product, Design and Technology Portfolio
 
-Personal portfolio of Sree Lasya Muvva, a Product Design and Management student at IIIT Hyderabad with an engineering background.
+Personal portfolio of Sree Lasya Muvva, a Product Design and Management student at IIIT Hyderabad with a computer science and engineering background.
 
-It includes two case studies:
+Case studies span three areas:
 
-- **Breakfast Paradox**: a team research and design project on why IIIT Hyderabad students skip breakfast (in progress).
-- **IRCTC: reimagining train booking**: a UX audit and a Figma Make redesign concept with traditional and AI-assisted train search.
+- **Product and Strategy:** Queueless (restaurant queue platform) and Construction Cost Estimation (market research and validation).
+- **Design and Experience:** Breakfast Paradox / FlexiBreakfast (design thinking) and IRCTC reimagined (UX audit and prototype).
+- **Engineering and AI:** retinal vessel segmentation, real-time object detection on edge GPUs (confidential, general description only) and an AI English communication platform.
 
 ## Tech stack
 
@@ -18,13 +19,7 @@ npm install
 npm run dev
 ```
 
-Open the address Vite prints, usually http://localhost:5173.
-
-To make a production build:
-
-```bash
-npm run build
-```
+Open the address Vite prints, usually http://localhost:5173. For a production build run `npm run build`.
 
 ## Project structure
 
@@ -33,22 +28,25 @@ public/
   img/            Project images and research artifacts
   resume.pdf      Downloadable resume
 src/
-  App.jsx         Home page, navigation, page transitions
+  App.jsx         Home page, project filters, navigation, routing
   Breakfast.jsx   Breakfast Paradox case study
+  Queueless.jsx   Queueless case study
+  Construction.jsx  Construction cost estimation case study
   Irctc.jsx       IRCTC case study
+  Tech.jsx        Retinal segmentation, edge detection and English platform pages
   ui.jsx          Shared case study components
   fx.jsx          Cursor, scroll reveals, text animation
   data.js         Contact details, skills, timeline
+vercel.json       Rewrites so case study links like /queueless work directly
 ```
 
 ## Updating the portfolio
 
 - **Contact details, skills, timeline:** edit `src/data.js`.
-- **Resume:** replace `public/resume.pdf` with the new file, keeping the same name.
-- **Images:** add files to `public/img` and reference them as `./img/your-file.png`.
-- **Case study content:** edit `src/Breakfast.jsx` or `src/Irctc.jsx`. Sections marked "Work in progress" use the `Wip` component, so swap them for real content as the project advances.
-- **New project:** create a page component like `src/Irctc.jsx`, add a route for it in `src/App.jsx`, and add a `Project` card on the home page.
+- **Resume:** replace `public/resume.pdf`, keeping the same name.
+- **Images:** add files to `public/img` and reference them as `/img/your-file.png`.
+- **New project:** create a page component, add a route in `src/App.jsx` and an entry in the `WORK` list.
 
 ## Deployment
 
-The site is hosted on Vercel and connected to this GitHub repository. Pushing a change to the `main` branch updates the live site automatically.
+Hosted on Vercel and connected to this repository. Pushing to `main` updates the live site.

@@ -97,8 +97,8 @@ function Home({ go }) {
     <section id="about" className="bg-white py-24">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-12">
         <Reveal className="lg:col-span-5"><h2 className="font-display text-4xl font-extrabold md:text-6xl">About me</h2>
-          <p className="mt-8 font-display text-2xl leading-snug md:text-3xl">A product designer with an engineering mindset, driven by user research, analytical thinking and thoughtful problem-solving.</p>
-          <p className="mt-6 text-lg text-mute">I'm an emerging designer and product thinker. I use interviews, surveys, market research, affinity mapping, personas, journey maps and stakeholder mapping, and I prototype in Figma.</p></Reveal>
+          <p className="mt-8 font-display text-xl leading-snug md:text-2xl">I enjoy working at the intersection of people, products and technology. I'm interested in understanding why problems exist, what makes solutions valuable, and how thoughtful decisions can turn ideas into meaningful products.</p>
+          <p className="mt-6 text-lg text-mute">My approach combines curiosity, research and analytical thinking. I enjoy exploring different perspectives, connecting user needs with business goals, and translating insights into solutions that are both useful and practical.</p></Reveal>
         <div className="space-y-14 lg:col-span-7">
           <ol className="relative space-y-8 border-l-2 border-line pl-8">{TIMELINE.map(([d, t, w]) => <Reveal key={t}><li className="relative"><span className="absolute -left-[41px] top-2 h-4 w-4 rounded-full border-4 border-white bg-coral" /><p className="text-sm text-mute">{d}</p><p className="font-display text-xl font-bold">{t}</p><p className="text-mute">{w}</p></li></Reveal>)}</ol>
           <div className="grid gap-8 sm:grid-cols-2">{SKILLS.map(([k, v]) => <Reveal key={k}><h3 className="font-display text-lg font-bold">{k}</h3><ul className="mt-3 flex flex-wrap gap-2">{v.map(s => <li key={s} className="rounded-full border border-line px-3 py-1 text-sm transition-colors hover:border-accent hover:bg-accent hover:text-white">{s}</li>)}</ul></Reveal>)}</div>
