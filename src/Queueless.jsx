@@ -31,10 +31,10 @@ export default function Queueless() {
     </Section>
     <Section title="Product and prototype">
       <p>The target buyer is the restaurant owner or manager (a B2B subscription). Diners scan a QR code, join in about twenty seconds with no app, and follow a live estimate. The prototype shows this flow.</p>
-      <Fig src="./img/q-landing.png" caption="Prototype landing page. The figures shown are demo data, not measured results." />
-      <div className="grid gap-4 md:grid-cols-3"><Fig src="./img/q-join.png" caption="Joining: party size, name, phone, seating and notification preferences" /><Fig src="./img/q-listed.png" caption="Confirmation with queue number, estimate and people ahead" /><Fig src="./img/q-track.png" caption="Live tracking with status steps and options to change party or leave" /></div>
-      <Fig src="./img/q-restaurants.png" caption="Choosing a restaurant and joining a waitlist (demo restaurants)" />
-      <Fig src="./img/q-features.png" caption="How it works and the features shown in the prototype" />
+      <Fig src="/img/q-landing.png" caption="Prototype landing page. The figures shown are demo data, not measured results." />
+      <div className="grid gap-4 md:grid-cols-3"><Fig src="/img/q-join.png" caption="Joining: party size, name, phone, seating and notification preferences" /><Fig src="/img/q-listed.png" caption="Confirmation with queue number, estimate and people ahead" /><Fig src="/img/q-track.png" caption="Live tracking with status steps and options to change party or leave" /></div>
+      <Fig src="/img/q-restaurants.png" caption="Choosing a restaurant and joining a waitlist (demo restaurants)" />
+      <Fig src="/img/q-features.png" caption="How it works and the features shown in the prototype" />
     </Section>
     <Section title="Market size">
       <div className="grid gap-4 sm:grid-cols-3">{M.map(s => <div key={s[1]} className="rounded-lg border border-line bg-white p-5"><div className="font-display text-3xl font-extrabold text-accent">{s[0]}</div><h3 className="mt-1 font-semibold">{s[1]}</h3><p className="mt-1 text-base text-mute">{s[2]}</p></div>)}</div>

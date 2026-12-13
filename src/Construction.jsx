@@ -15,7 +15,7 @@ export default function Construction() {
       <p><b>An important limit:</b> the 22 responses were extrapolated to a 100-record dataset (using SMOTE) for Tableau analysis. The percentages below come from that dataset, so they are directional and not statistically representative.</p>
     </Section>
     <Section title="The dashboard">
-      <Fig src="./img/construction-dashboard.jpg" caption="Tableau dashboard: KPIs, causes of cost difference, estimation method, monitoring and solution adoption" />
+      <Fig src="/img/construction-dashboard.jpg" caption="Tableau dashboard: KPIs, causes of cost difference, estimation method, monitoring and solution adoption" />
       <p className="text-base"><a className="underline underline-offset-4 hover:text-accent" href={GH} target="_blank" rel="noreferrer">View the project on GitHub</a></p>
     </Section>
     <Section title="Five KPIs"><div className="grid gap-4 sm:grid-cols-2">{K1.map(k => <Kpi key={k[1]} k={k} />)}</div></Section>

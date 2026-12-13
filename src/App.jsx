@@ -9,10 +9,11 @@ import Construction from './Construction.jsx'
 import Queueless from './Queueless.jsx'
 import { Retinal, Drone, English } from './Tech.jsx'
 
-const routeOf = () => (location.hash.startsWith('#/') ? location.hash.slice(2) : null)
+const pathRoute = () => { const p = location.pathname.replace(/^\/|\/$/g, ''); if (p) return p; return location.hash.startsWith('#/') ? location.hash.slice(2) : '' }
+const navigate = to => { history.pushState({}, '', to); dispatchEvent(new PopStateEvent('popstate')) }
 const useRoute = () => {
-  const [r, setR] = useState(routeOf() || '')
-  useEffect(() => { const f = () => { const n = routeOf(); if (n !== null) { setR(n); scrollTo(0, 0) } }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  const [r, setR] = useState(pathRoute())
+  useEffect(() => { const f = () => { setR(pathRoute()); scrollTo(0, 0) }; addEventListener('popstate', f); addEventListener('hashchange', f); return () => { removeEventListener('popstate', f); removeEventListener('hashchange', f) } }, [])
   return r
 }
 const Layer = ({ src, mx, my, d, rot, className }) => {
@@ -25,7 +26,7 @@ function Nav({ go }) {
   return (<>
     <motion.nav animate={{ y: hide ? -90 : 0 }} transition={{ duration: 0.35 }} className="fixed inset-x-0 top-0 z-40 mix-blend-difference">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 text-sm text-white">
-        <a href="#/" className="font-display text-lg font-bold">Sree Lasya Muvva</a>
+        <a href="/" className="font-display text-lg font-bold">Sree Lasya Muvva</a>
         <div className="flex gap-7">{['work', 'about', 'contact'].map(id => <button key={id} onClick={() => go(id)} className="capitalize underline-offset-8 hover:underline">{id}</button>)}</div>
       </div>
     </motion.nav>
@@ -50,13 +51,13 @@ const Project = ({ to, title, line, status, img, img2, flip, cat, role }) => (
     </a>
   </Reveal>)
 const WORK = [
-  { to: '#/breakfast', cat: 'Design and Experience', img: './img/affinity.png', img2: './img/persona1.png', title: 'Breakfast Paradox: FlexiBreakfast', line: 'Why a meal served every day is still often missed by students at IIIT Hyderabad, and a flexible breakfast concept to fix it.', status: 'Team project: research to a proposed concept (not piloted)', role: 'Research analysis, personas, journey map, POV and HMW, FlexiBreakfast information flow' },
-  { to: '#/queueless', cat: 'Product and Strategy', img: './img/q-landing.png', img2: './img/q-track.png', title: 'Queueless: queue intelligence', line: 'A QR-based digital queue for restaurants, from customer discovery to business case, pricing, go-to-market and pilot metrics.', status: 'Team project: proposed business model with a prototype, not piloted', role: 'Pricing and ROI, GTM, metrics, pilot metrics' },
-  { to: '#/irctc', cat: 'Design and Experience', img: './img/irctc-home.png', img2: './img/irctc-reco.png', title: 'IRCTC: reimagining train booking', line: 'A UX audit of IRCTC and a Figma Make prototype with traditional and AI-assisted train search.', status: 'Solo concept project: prototype with demo data', role: 'UX audit, interaction design, AI search concept' },
-  { to: '#/construction', cat: 'Product and Strategy', img: './img/construction-dashboard.jpg', img2: './img/construction-dashboard.jpg', title: 'Construction cost estimation', line: 'Why homeowners go over budget, and where a pre-construction estimator could help.', status: 'Team market research: directional findings, proposed solution', role: 'Survey design, analysis, Tableau dashboard' },
-  { to: '#/retinal', cat: 'Engineering and AI', img: './img/nitc-19-19.jpg', img2: './img/nitc-14-14.jpg', title: 'Retinal vessel segmentation', line: 'Deep-learning experiments comparing U-Net and SA-UNet variants for retinal blood vessel segmentation.', status: 'Research internship, NIT Calicut: Dice 0.78, IoU 0.64', role: 'Model experiments and evaluation' },
-  { to: '#/drone', cat: 'Engineering and AI', title: 'Real-time object detection on edge GPUs', line: 'A machine-learning research internship project on aerial object detection for edge hardware.', status: 'Research internship, DRDO CHESS (confidential: general description only)', role: 'Data curation, YOLOv8 detection, edge deployment constraints' },
-  { to: '#/english', cat: 'Engineering and AI', title: 'AI English communication platform', line: 'A Flask web app for practising English through AI conversation, group discussion and slide summaries.', status: 'Academic team project, RGUKT Ongole', role: 'Coordinated a team of five' },
+  { to: '/breakfast', cat: 'Design and Experience', img: '/img/affinity.png', img2: '/img/persona1.png', title: 'Breakfast Paradox: FlexiBreakfast', line: 'Why a meal served every day is still often missed by students at IIIT Hyderabad, and a flexible breakfast concept to fix it.', status: 'Team project: research to a proposed concept (not piloted)', role: 'Research analysis, personas, journey map, POV and HMW, FlexiBreakfast information flow' },
+  { to: '/queueless', cat: 'Product and Strategy', img: '/img/q-landing.png', img2: '/img/q-track.png', title: 'Queueless: queue intelligence', line: 'A QR-based digital queue for restaurants, from customer discovery to business case, pricing, go-to-market and pilot metrics.', status: 'Team project: proposed business model with a prototype, not piloted', role: 'Pricing and ROI, GTM, metrics, pilot metrics' },
+  { to: '/irctc', cat: 'Design and Experience', img: '/img/irctc-home.png', img2: '/img/irctc-reco.png', title: 'IRCTC: reimagining train booking', line: 'A UX audit of IRCTC and a Figma Make prototype with traditional and AI-assisted train search.', status: 'Solo concept project: prototype with demo data', role: 'UX audit, interaction design, AI search concept' },
+  { to: '/construction', cat: 'Product and Strategy', img: '/img/construction-dashboard.jpg', img2: '/img/construction-dashboard.jpg', title: 'Construction cost estimation', line: 'Why homeowners go over budget, and where a pre-construction estimator could help.', status: 'Team market research: directional findings, proposed solution', role: 'Survey design, analysis, Tableau dashboard' },
+  { to: '/retinal', cat: 'Engineering and AI', img: '/img/nitc-19-19.jpg', img2: '/img/nitc-14-14.jpg', title: 'Retinal vessel segmentation', line: 'Deep-learning experiments comparing U-Net and SA-UNet variants for retinal blood vessel segmentation.', status: 'Research internship, NIT Calicut: Dice 0.78, IoU 0.64', role: 'Model experiments and evaluation' },
+  { to: '/drone', cat: 'Engineering and AI', title: 'Real-time object detection on edge GPUs', line: 'A machine-learning research internship project on aerial object detection for edge hardware.', status: 'Research internship, DRDO CHESS (confidential: general description only)', role: 'Data curation, YOLOv8 detection, edge deployment constraints' },
+  { to: '/english', cat: 'Engineering and AI', title: 'AI English communication platform', line: 'A Flask web app for practising English through AI conversation, group discussion and slide summaries.', status: 'Academic team project, RGUKT Ongole', role: 'Coordinated a team of five' },
 ]
 function Work() {
   const cats = ['All', ...new Set(WORK.map(w => w.cat))], [c, setC] = useState('All')
@@ -82,9 +83,9 @@ function Home({ go }) {
             </div></Reveal>
         </div>
         <motion.div style={{ y: py }} className="relative aspect-[6/5] w-full lg:col-span-5" aria-hidden>
-          <Layer src="./img/irctc-home.png" mx={mx} my={my} d={30} rot={-3} className="left-0 top-8 w-[82%]" />
-          <Layer src="./img/affinity.png" mx={mx} my={my} d={60} rot={4} className="right-0 top-0 w-[56%]" />
-          <Layer src="./img/construction-dashboard.jpg" mx={mx} my={my} d={95} rot={-2} className="bottom-0 left-[12%] w-[58%]" />
+          <Layer src="/img/irctc-home.png" mx={mx} my={my} d={30} rot={-3} className="left-0 top-8 w-[82%]" />
+          <Layer src="/img/affinity.png" mx={mx} my={my} d={60} rot={4} className="right-0 top-0 w-[56%]" />
+          <Layer src="/img/construction-dashboard.jpg" mx={mx} my={my} d={95} rot={-2} className="bottom-0 left-[12%] w-[58%]" />
         </motion.div>
       </div>
       <Marquee items={METHODS} />
@@ -110,7 +111,7 @@ function Home({ go }) {
           <a href={`mailto:${PROFILE.email}`} data-cursor="Email" className="mt-4 block font-display text-2xl font-bold transition-colors hover:text-coral sm:text-3xl md:text-4xl">{PROFILE.email}</a>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-6 py-3 hover:border-coral hover:text-coral">LinkedIn</a>
-            <a href="./resume.pdf" download="Sree-Lasya-Muvva-Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 font-medium text-ink hover:bg-white"><Download size={18} /> Download resume</a>
+            <a href="/resume.pdf" download="Sree-Lasya-Muvva-Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 font-medium text-ink hover:bg-white"><Download size={18} /> Download resume</a>
           </div></Reveal>
       </div>
     </section>
@@ -118,13 +119,14 @@ function Home({ go }) {
 }
 export default function App() {
   const r = useRoute()
-  const go = id => { const f = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); if (r) { location.hash = '#/'; setTimeout(f, 700) } else f() }
+  useEffect(() => { const h = e => { const l = e.target.closest?.('a[href^="/"]'); if (!l || l.target || l.hasAttribute('download') || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate(l.getAttribute('href')) }; document.addEventListener('click', h); return () => document.removeEventListener('click', h) }, [])
+  const go = id => { const f = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); if (r) { navigate('/'); setTimeout(f, 700) } else f() }
   return (<div>
     <Cursor /><Nav go={go} />
     <AnimatePresence mode="wait">
       <motion.main key={r || 'home'} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }}>
         {r === 'breakfast' ? <Breakfast /> : r === 'irctc' ? <Irctc /> : r === 'construction' ? <Construction /> : r === 'queueless' ? <Queueless /> : r === 'retinal' ? <Retinal /> : r === 'drone' ? <Drone /> : r === 'english' ? <English /> : <Home go={go} />}
-        {r && <div className="mx-auto max-w-6xl px-6 py-20"><a href="#/" className="inline-flex items-center gap-2 font-medium hover:text-coral"><ArrowLeft size={18} /> Back to all work</a></div>}
+        {r && <div className="mx-auto max-w-6xl px-6 py-20"><a href="/" className="inline-flex items-center gap-2 font-medium hover:text-coral"><ArrowLeft size={18} /> Back to all work</a></div>}
       </motion.main>
     </AnimatePresence>
     <footer className="bg-ink py-8 text-center text-sm text-paper/60">© 2026 Sree Lasya Muvva</footer>

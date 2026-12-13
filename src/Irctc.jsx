@@ -10,7 +10,7 @@ export default function Irctc() {
     <div className="pb-10"><a href={PROTO} target="_blank" rel="noreferrer" data-cursor="Open" className="inline-block rounded-full bg-accent px-6 py-3 text-white hover:bg-ink transition-colors">Explore interactive prototype</a></div>
     <Section title="The existing experience">
       <p>The current booking page puts a booking form on a full-bleed photo, with a beta-site banner above it and many navigation links at the top.</p>
-      <BeforeAfter before="./img/irctc-old.png" after="./img/irctc-home.png" caption="Drag to compare the current IRCTC train search page with the redesign concept" />
+      <BeforeAfter before="/img/irctc-old.png" after="/img/irctc-home.png" caption="Drag to compare the current IRCTC train search page with the redesign concept" />
     </Section>
     <Section title="UX audit">
       <p>I studied the site's structure and booking experience and identified three pain points. These come from my own audit, not from a user study or statistics.</p>
@@ -22,31 +22,31 @@ export default function Irctc() {
     <Section title="Traditional and AI search">
       <p>The new home page offers two ways to start. Traditional search keeps the familiar form with stations, date, passengers and class. Next to it, a journey assistant lets people describe their trip in their own words and refine it with preference chips such as lowest price, maximum comfort, fastest journey, morning travel, minimum waiting and fewer transfers.</p>
       <p>AI search complements the standard form rather than replacing it, so people who know exactly what they want are not slowed down.</p>
-      <Annotated src="./img/irctc-home.png" caption="Redesigned home page. Select a number to read the annotation." notes={NOTES} />
+      <Annotated src="/img/irctc-home.png" caption="Redesigned home page. Select a number to read the annotation." notes={NOTES} />
       <p className="text-base text-mute">The assistant is a design concept in the prototype. It is not connected to live IRCTC inventory and does not make bookings.</p>
     </Section>
     <Section title="Suggested journeys">
       <p>Recommendations show departure, arrival, duration, a short reason and a starting fare, with labels like Best overall and Best value. Train Discovery groups trains by how people travel: fast mornings, comfort, value and after-work departures.</p>
-      <Fig src="./img/irctc-reco.png" caption="Recommended journeys with reasons and fares (demo data)" />
-      <Fig src="./img/irctc-discovery.png" caption="Train Discovery, organised by travel preference (demo data)" />
+      <Fig src="/img/irctc-reco.png" caption="Recommended journeys with reasons and fares (demo data)" />
+      <Fig src="/img/irctc-discovery.png" caption="Train Discovery, organised by travel preference (demo data)" />
     </Section>
     <Section title="Search results and booking">
       <p>The results page lists trains with departure, arrival, duration, class fares and seats left, a match score and a Compare checkbox. Filters cover departure time, price range and travel class.</p>
-      <Fig src="./img/irctc-results.png" caption="Train search results with filters, match score and compare (demo data)" />
+      <Fig src="/img/irctc-results.png" caption="Train search results with filters, match score and compare (demo data)" />
       <p>Booking is split into five steps with a visible progress bar: Select Train, Passenger Details, Review Booking, Payment and Confirmation.</p>
       <div className="grid gap-4 md:grid-cols-3">
-        <Fig src="./img/irctc-passenger.png" caption="Step 2: passenger details, asking only for what is needed to reserve a seat" />
-        <Fig src="./img/irctc-review.png" caption="Step 3: fare summary (base fare, taxes, service fee, total) with nothing pre-selected" />
-        <Fig src="./img/irctc-payment.png" caption="Step 4: payment methods and a payment promise (prototype, no real charges)" />
+        <Fig src="/img/irctc-passenger.png" caption="Step 2: passenger details, asking only for what is needed to reserve a seat" />
+        <Fig src="/img/irctc-review.png" caption="Step 3: fare summary (base fare, taxes, service fee, total) with nothing pre-selected" />
+        <Fig src="/img/irctc-payment.png" caption="Step 4: payment methods and a payment promise (prototype, no real charges)" />
       </div>
     </Section>
     <Section title="When payment fails">
       <p>If a payment cannot be confirmed, the screen says no ticket has been booked and shows a transaction reference, whether money was deducted, refund guidance, and next actions: check booking status, retry or get help. The help centre answers the same question in its FAQ.</p>
-      <div className="grid gap-4 md:grid-cols-2"><Fig src="./img/irctc-failed.png" caption="Payment could not be confirmed (demo copy)" /><Fig src="./img/irctc-help.png" caption="Help and support with an FAQ on deducted payments" /></div>
+      <div className="grid gap-4 md:grid-cols-2"><Fig src="/img/irctc-failed.png" caption="Payment could not be confirmed (demo copy)" /><Fig src="/img/irctc-help.png" caption="Help and support with an FAQ on deducted payments" /></div>
     </Section>
     <Section title="Managing trips">
-      <Fig src="./img/irctc-journeys.png" caption="My Journeys: upcoming, completed, cancelled and saved trips" />
-      <Fig src="./img/irctc-pnr.png" caption="PNR status check, with a demo PNR" />
+      <Fig src="/img/irctc-journeys.png" caption="My Journeys: upcoming, completed, cancelled and saved trips" />
+      <Fig src="/img/irctc-pnr.png" caption="PNR status check, with a demo PNR" />
     </Section>
     <Section title="Design decisions">
       <p className="font-display text-2xl font-bold">Traditional booking first, AI assistance second. Both lead to the same comparison and booking flow, and nobody is forced to use AI.</p>

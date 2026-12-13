@@ -12,14 +12,14 @@ export function Retinal() {
     <Section title="Approach"><p>I studied SA-UNet (a U-Net with spatial attention) and U-Net variants, and trained and compared them on retinal fundus images from the DRIVE dataset (CHASE_DB1 was also part of the study). I changed one thing at a time and compared Dice and IoU.</p>
       <Tags items={['U-Net', 'SA-UNet', 'Batch normalisation', 'Dropout', 'Dice loss', 'Adaptive learning rate', 'DRIVE', 'CHASE_DB1']} /></Section>
     <Section title="Experiments">
-      <Fig src="./img/nitc-14-14.jpg" caption="U-Net baseline: image, ground-truth mask and prediction" />
+      <Fig src="/img/nitc-14-14.jpg" caption="U-Net baseline: image, ground-truth mask and prediction" />
       <p>For SA-UNet I lowered the threshold, reduced the attention kernel from 7×7 to 5×5, switched from binary cross-entropy to Dice loss, and added adaptive learning-rate scheduling.</p>
-      <Fig src="./img/nitc-16-16.jpg" caption="SA-UNet tuning steps" />
-      <Fig src="./img/nitc-17-17.jpg" caption="U-Net with a single batch-norm layer (Dice 0.78, IoU 0.64)" />
+      <Fig src="/img/nitc-16-16.jpg" caption="SA-UNet tuning steps" />
+      <Fig src="/img/nitc-17-17.jpg" caption="U-Net with a single batch-norm layer (Dice 0.78, IoU 0.64)" />
     </Section>
     <Section title="Results">
       <div className="grid gap-4 sm:grid-cols-3"><Stat n="0.78" t="Dice, U-Net with single batch normalisation" /><Stat n="0.64" t="IoU for the same model" /><Stat n="0.77 / 0.63" t="Dice and IoU with double batch normalisation" /></div>
-      <Fig src="./img/nitc-19-19.jpg" caption="Predicted mask of the U-Net with batch normalisation" />
+      <Fig src="/img/nitc-19-19.jpg" caption="Predicted mask of the U-Net with batch normalisation" />
       <p className="text-base text-mute">The best score came from the simpler U-Net with a single batch-norm layer, not from the attention variant. I also visualised intermediate feature maps to see what each layer responds to.</p>
     </Section>
     <Section title="Limits and learnings"><p>These are results from one internship project on public benchmark data, not a clinical system. The main lesson was that careful, controlled experiments (threshold, loss, scheduling) mattered more than adding architectural complexity.</p>
